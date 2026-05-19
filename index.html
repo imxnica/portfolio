@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monica Kim — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf7f2;
+    --cream-dark: #f5ede4;
+    --brown: #2c1a0e;
+    --brown-mid: #4a2e1a;
+    --brown-light: #7a5c44;
+    --rose: #d4536e;
+    --rose-light: #e8a0b0;
+    --rose-pale: #f5dde4;
+    --rose-pill: rgba(212, 83, 110, 0.12);
+    --border: rgba(212, 83, 110, 0.25);
+    --card-bg: rgba(255, 252, 249, 0.85);
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --shadow: 0 2px 24px rgba(44, 26, 14, 0.06);
+    --shadow-hover: 0 8px 40px rgba(44, 26, 14, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--cream);
+    color: var(--brown);
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 247, 242, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--rose);
+    font-style: italic;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brown-mid);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* ─── BLOBS ─── */
+  .blob-field {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(232, 160, 176, 0.18);
+  }
+  .blob-1 { width: 420px; height: 420px; top: -80px; right: -60px; }
+  .blob-2 { width: 280px; height: 280px; bottom: 40px; left: -60px; }
+  .blob-3 { width: 180px; height: 180px; top: 55%; left: 38%; background: rgba(212, 83, 110, 0.10); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: calc(100vh - 58px);
+    display: flex;
+    align-items: center;
+    padding: 6rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .pill-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--rose);
+    background: var(--rose-pill);
+    border: 1px solid rgba(212, 83, 110, 0.3);
+    border-radius: 50px;
+    padding: 0.35rem 1rem;
+    margin-bottom: 1.8rem;
+  }
+  .hero-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 500;
+    line-height: 1.18;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-intro {
+    font-size: 1rem;
+    color: var(--brown-light);
+    max-width: 520px;
+    margin-bottom: 2.4rem;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--rose);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.75rem 1.8rem;
+    border-radius: 50px;
+    transition: background 0.2s, transform 0.15s;
+    border: 1.5px solid var(--rose);
+  }
+  .btn-primary:hover { background: #be3e5c; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block;
+    text-decoration: none;
+    background: transparent;
+    color: var(--brown-mid);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.75rem 1.8rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(74, 46, 26, 0.3);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--rose); color: var(--rose); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0.4;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: var(--brown-light);
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .section-tag-num {
+    display: inline-block;
+    margin-right: 0.5rem;
+    color: var(--rose-light);
+  }
+  .section-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 500;
+    color: var(--brown);
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+  .section-sub {
+    color: var(--brown-light);
+    font-size: 0.95rem;
+    font-weight: 300;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--cream-dark); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.6rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(212, 83, 110, 0.15);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
+  .project-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--rose-pale) 0%, #f0e4ec 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-img-label {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--rose);
+    opacity: 0.6;
+    letter-spacing: 0.02em;
+  }
+  .project-img-blob {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(212, 83, 110, 0.12);
+  }
+  .project-body { padding: 1.4rem 1.5rem 1.5rem; }
+  .project-role {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .project-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--brown-light);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+  .project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .tool-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    background: var(--rose-pill);
+    color: var(--rose);
+    border-radius: 50px;
+    padding: 0.2rem 0.7rem;
+    font-weight: 500;
+  }
+  .project-links { display: flex; gap: 1rem; }
+  .project-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--brown-mid);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(74, 46, 26, 0.2);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .project-link:hover { color: var(--rose); border-color: var(--rose); }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(212, 83, 110, 0.18);
+    border-top: 2.5px solid var(--rose-light);
+    border-radius: 14px;
+    padding: 1.5rem 1.6rem;
+    box-shadow: var(--shadow);
+  }
+  .skill-card-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 0.9rem;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 0.8rem;
+    color: var(--brown-mid);
+    font-weight: 300;
+  }
+  .skill-tag::after { content: '·'; margin-left: 0.4rem; color: var(--rose-light); }
+  .skill-tag:last-child::after { content: ''; }
+
+  /* ─── ABOUT ─── */
+  #about { position: relative; }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-blob-bg {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(232, 160, 176, 0.18);
+  }
+  .about-initials {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-serif);
+    font-size: 5rem;
+    font-style: italic;
+    color: var(--rose);
+    opacity: 0.35;
+    letter-spacing: -0.05em;
+    font-weight: 400;
+  }
+  .about-text-area {}
+  .about-text {
+    font-size: 1rem;
+    color: var(--brown-light);
+    font-weight: 300;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+  .about-detail {
+    font-size: 0.85rem;
+    color: var(--brown-light);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--cream-dark); }
+  .contact-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2.5rem;
+  }
+  .contact-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    color: var(--brown);
+    line-height: 1.2;
+  }
+  .contact-headline em { font-style: italic; color: var(--rose); }
+  .contact-sub {
+    color: var(--brown-light);
+    font-size: 0.95rem;
+    font-weight: 300;
+    max-width: 400px;
+    margin-top: -1rem;
+  }
+  .contact-links {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--brown-mid);
+    border: 1px solid rgba(74, 46, 26, 0.2);
+    border-radius: 50px;
+    padding: 0.55rem 1.3rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-link:hover { color: var(--rose); border-color: var(--rose); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--brown);
+    color: rgba(253, 247, 242, 0.5);
+    text-align: center;
+    padding: 1.8rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+  footer span { color: var(--rose-light); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.2rem; }
+    #hero { padding: 4rem 1.2rem 3rem; }
+    .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-visual { height: 200px; }
+    .about-blob-bg { width: 200px; height: 200px; }
+    .about-initials { font-size: 3.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .nav-links { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-headline { font-size: 2.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#hero">Monica Kim</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative; overflow:hidden;">
+  <div class="blob-field">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <section id="hero">
+    <div class="hero-content">
+      <div class="pill-label">Frontend · UI/UX · Interactive Products</div>
+      <h1 class="hero-headline">
+        Building <em>polished</em><br>digital experiences<br>with a soft visual touch.
+      </h1>
+      <p class="hero-intro">
+        I'm Monica Kim, a Computer Science graduate interested in frontend development, UI/UX, and interactive products. I enjoy building projects that feel intuitive, visually thoughtful, and enjoyable to use.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="Resume_Monica_Kim.pdf" class="btn-outline" download>Resume</a>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-tag"><span class="section-tag-num">01 —</span> Selected Work</p>
+    <h2 class="section-heading">Featured Projects</h2>
+    <p class="section-sub">A selection of projects spanning frontend development, UI/UX design, and interactive experiences.</p>
+
+    <div class="projects-grid">
+
+      <!-- Symbal AI -->
+      <div class="project-card">
+        <div class="project-img">
+          <img src="photo1.png" alt="Symbal AI" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+        </div>
+        <div class="project-body">
+          <p class="project-role">Frontend Developer · UI Designer</p>
+          <h3 class="project-title">Symbal AI — Interview Integrity Analysis</h3>
+          <p class="project-desc">An AI-powered interview integrity platform built as a senior capstone. The interface presents audio-based authenticity signals through readable risk scores and branch-level analysis.</p>
+          <div class="project-tools">
+            <span class="tool-tag">React</span>
+            <span class="tool-tag">JavaScript</span>
+            <span class="tool-tag">CSS</span>
+            <span class="tool-tag">AI Product Design</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/vsevolod-kovalev/SymbalAI" class="project-link">GitHub</a>
+            <a href="#" class="project-link" onclick="openCaseStudy('symbal'); return false;">Case Study</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Otaku Stream -->
+      <div class="project-card">
+        <div class="project-img">
+          <img src="photo2.png" alt="Otaku Stream" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+        </div>
+        <div class="project-body">
+          <p class="project-role">Frontend Developer</p>
+          <h3 class="project-title">Otaku Stream — Anime Streaming App</h3>
+          <p class="project-desc">A streaming-style web app concept for browsing anime content with a clean visual layout, media cards, and user-friendly navigation. Built to practice visual hierarchy and responsive UI.</p>
+          <div class="project-tools">
+            <span class="tool-tag">React</span>
+            <span class="tool-tag">JavaScript</span>
+            <span class="tool-tag">HTML</span>
+            <span class="tool-tag">CSS</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ChanGu3-WSU-Projects/WebDev-489" class="project-link">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TravelBuddy -->
+      <div class="project-card">
+        <div class="project-img">
+          <img src="photo3.png" alt="TravelBuddy" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+        </div>
+        <div class="project-body">
+          <p class="project-role">Product · Frontend Developer</p>
+          <h3 class="project-title">TravelBuddy — Itinerary Planner</h3>
+          <p class="project-desc">A travel planning platform concept that helps users create customized itineraries based on preferences, destinations, and activity recommendations.</p>
+          <div class="project-tools">
+            <span class="tool-tag">React</span>
+            <span class="tool-tag">Python</span>
+            <span class="tool-tag">API Design</span>
+            <span class="tool-tag">Database</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Ogieriakhi17/TravelBuddy" class="project-link">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kami Clicker -->
+      <div class="project-card">
+        <div class="project-img">
+          <img src="photo4.png" alt="Kami Clicker" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+        </div>
+        <div class="project-body">
+          <p class="project-role">Solo Developer · In Progress</p>
+          <div style="display:inline-flex;align-items:center;gap:0.35rem;background:rgba(212,83,110,0.08);border:1px solid rgba(212,83,110,0.25);border-radius:50px;padding:0.2rem 0.7rem;margin-bottom:0.5rem;">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--rose);display:inline-block;opacity:0.7;"></span>
+            <span style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:var(--rose);">Prototype · In Progress</span>
+          </div>
+          <h3 class="project-title">Kami Clicker — Cat-Themed Clicker Game Prototype</h3>
+          <p class="project-desc">A cat-themed clicker game prototype inspired by my cat, Kami. Currently in progress, this project is being built to practice simple game logic, click interactions, UI feedback, and playful visual design.</p>
+          <div class="project-tools">
+            <span class="tool-tag">JavaScript</span>
+            <span class="tool-tag">React</span>
+            <span class="tool-tag">CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Anchored World -->
+      <div class="project-card" style="grid-column: span 1;">
+        <div class="project-img" style="background: linear-gradient(135deg, #f0e4ec 0%, #fde8d8 100%);">
+          <img src="photo5.png" alt="The Anchored World" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+        </div>
+        <div class="project-body">
+          <p class="project-role">3D Artist · Environment Designer</p>
+          <h3 class="project-title">The Anchored World — 3D Cozy Environment</h3>
+          <p class="project-desc">A stylized 3D environment animation focused on warm lighting, camera movement, and atmosphere. Explores comfort, enclosure, and visual storytelling through a cozy interior space.</p>
+          <div class="project-tools">
+            <span class="tool-tag">Autodesk Maya</span>
+            <span class="tool-tag">Arnold</span>
+            <span class="tool-tag">HTML</span>
+            <span class="tool-tag">CSS</span>
+            <span class="tool-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link" onclick="openCaseStudy('anchored'); return false;">Case Study</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-tag"><span class="section-tag-num">02 —</span> Capabilities</p>
+    <h2 class="section-heading">Skills</h2>
+    <p class="section-sub">Technologies, tools, and areas I love working in.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <p class="skill-card-title">Frontend</p>
+        <div class="skill-list">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">Programming</p>
+        <div class="skill-list">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">C#</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">Design & Tools</p>
+        <div class="skill-list">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Maya</span>
+          <span class="skill-tag">Arnold</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-title">Interests</p>
+        <div class="skill-list">
+          <span class="skill-tag">Game UI</span>
+          <span class="skill-tag">Interactive Products</span>
+          <span class="skill-tag">UI/UX</span>
+          <span class="skill-tag">AI-powered tools</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--cream-dark); position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; pointer-events:none; overflow:hidden;">
+    <div style="position:absolute; width:400px; height:400px; border-radius:50%; background:rgba(232,160,176,0.12); top:-100px; right:-80px;"></div>
+  </div>
+  <div class="section-inner">
+    <div class="about-layout">
+      <div class="about-visual">
+        <img src="photoofme.png" alt="Monica Kim" style="width:280px;height:280px;object-fit:cover;border-radius:50%;position:relative;z-index:1;" />
+      </div>
+      <div class="about-text-area">
+        <p class="section-tag"><span class="section-tag-num">03 —</span> About</p>
+        <h2 class="section-heading">Nice to<br><em style="font-style:italic; color:var(--rose);">meet you.</em></h2>
+        <p class="about-text">
+          I like working on projects where design and engineering meet. My background includes frontend development, UI/UX design, AI-powered products, and visual environment work.
+        </p>
+        <p class="about-detail">
+          I'm especially interested in building polished user-facing experiences for games, creative tools, and interactive products — the kind of interfaces that feel thoughtful and enjoyable to use.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-layout">
+      <p class="section-tag"><span class="section-tag-num">04 —</span> Get In Touch</p>
+      <h2 class="contact-headline">Let's build something<br><em>beautiful</em> together.</h2>
+      <p class="contact-sub">Open to frontend roles, UI/UX opportunities, and interesting projects. Feel free to reach out.</p>
+      <a href="Resume_Monica_Kim.pdf" class="btn-primary" style="font-size:0.8rem;" download>Download Resume</a>
+      <div class="contact-links">
+        <a href="mailto:monicakim606@gmail.com" class="contact-link">✉ Email</a>
+        <a href="https://github.com/imxnica" class="contact-link" target="_blank">⌥ GitHub</a>
+        <a href="https://www.linkedin.com/in/monicakim606" class="contact-link" target="_blank">in LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Monica Kim</span> — Designed & built with care.</p>
+</footer>
+
+<!-- CASE STUDY MODAL -->
+<style>
+  .cs-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(44, 26, 14, 0.45);
+    backdrop-filter: blur(4px);
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .cs-overlay.open { display: flex; }
+  .cs-modal {
+    background: var(--cream);
+    border-radius: 22px;
+    max-width: 720px;
+    width: 100%;
+    margin: auto;
+    box-shadow: 0 24px 80px rgba(44, 26, 14, 0.2);
+    overflow: hidden;
+    position: relative;
+  }
+  .cs-modal-header {
+    background: var(--cream-dark);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 2.5rem 1.8rem;
+    position: relative;
+  }
+  .cs-modal-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .cs-modal-title {
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    font-weight: 500;
+    color: var(--brown);
+    line-height: 1.2;
+  }
+  .cs-modal-title em { font-style: italic; color: var(--rose); }
+  .cs-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.8rem;
+    background: rgba(212, 83, 110, 0.1);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--brown-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    line-height: 1;
+  }
+  .cs-close:hover { background: var(--rose-pale); color: var(--rose); }
+  .cs-body { padding: 2.5rem 2.5rem; }
+  .cs-section { margin-bottom: 2.5rem; }
+  .cs-section:last-child { margin-bottom: 0; }
+  .cs-section-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose-light);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+  .cs-section-heading {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--brown);
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(212, 83, 110, 0.15);
+  }
+  .cs-section p {
+    font-size: 0.9rem;
+    color: var(--brown-light);
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 0.5rem;
+  }
+  .cs-section p:last-child { margin-bottom: 0; }
+  .cs-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .cs-tag {
+    font-size: 0.72rem;
+    background: var(--rose-pill);
+    color: var(--rose);
+    border-radius: 50px;
+    padding: 0.2rem 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .cs-placeholder {
+    background: var(--rose-pale);
+    border: 1px dashed rgba(212, 83, 110, 0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 0.7rem;
+  }
+  .cs-placeholder p {
+    font-size: 0.8rem;
+    color: var(--rose);
+    font-style: italic;
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .cs-modal-header { padding: 1.5rem 1.2rem; }
+    .cs-body { padding: 1.5rem 1.2rem; }
+    .cs-modal-title { font-size: 1.5rem; }
+  }
+</style>
+
+<div class="cs-overlay" id="csOverlay" onclick="handleOverlayClick(event)">
+  <div class="cs-modal" id="csModal">
+    <div class="cs-modal-header">
+      <p class="cs-modal-tag" id="csTag"></p>
+      <h2 class="cs-modal-title" id="csTitle"></h2>
+      <button class="cs-close" onclick="closeCaseStudy()" aria-label="Close">✕</button>
+    </div>
+    <div class="cs-body" id="csBody"></div>
+  </div>
+</div>
+
+<script>
+const caseStudies = {
+  symbal: {
+    tag: 'Case Study — Symbal AI',
+    title: 'Interview Integrity <em>Analysis Platform</em>',
+    sections: [
+      {
+        num: '01',
+        heading: 'Overview',
+        content: `<p>Symbal AI is an AI-powered interview integrity platform built as a senior capstone project. The platform analyzes audio recordings of interviews to surface authenticity signals, helping organizations evaluate the integrity of candidate responses at scale.</p>`
+      },
+      {
+        num: '02',
+        heading: 'Problem',
+        content: `<p>Interview fraud and AI-assisted responses have become increasingly difficult to detect through traditional means. Organizations needed a tool that could present complex audio-based authenticity signals in a way that is readable, actionable, and easy to interpret — without overwhelming the reviewer.</p>`
+      },
+      {
+        num: '03',
+        heading: 'My Role',
+        content: `<p>I served as the <strong>Frontend Developer and UI Designer</strong> on the team. I was responsible for the full interface design — translating AI output data into a clean, readable visual system — as well as building and implementing all frontend components in React.</p>`
+      },
+      {
+        num: '04',
+        heading: 'UI Decisions',
+        content: `<p>The primary challenge was presenting risk scores and branch-level analysis without making the interface feel alarming or clinical. I used a calm, neutral color system with soft accent colors to encode risk levels. Card-based layouts kept individual result segments easy to scan, while a combined results view allowed reviewers to see the full picture at once.</p><p>Typography hierarchy was used deliberately to guide the eye from summary scores down to detailed evidence, reducing cognitive load for reviewers working through multiple submissions.</p>`
+      },
+      {
+        num: '05',
+        heading: 'Tech Stack',
+        content: `<div class="cs-tags"><span class="cs-tag">React</span><span class="cs-tag">JavaScript</span><span class="cs-tag">CSS</span><span class="cs-tag">AI Product Design</span></div>`
+      },
+      {
+        num: '06',
+        heading: 'What I Learned',
+        content: `<p>This project taught me how to design for ambiguous AI output — presenting probabilistic signals clearly without overstating certainty. I also deepened my understanding of information hierarchy in data-heavy interfaces and how visual design choices can shape the emotional tone of a product.</p>`
+      }
+    ]
+  },
+  anchored: {
+    tag: 'Case Study — The Anchored World',
+    title: 'A 3D Cozy <em>Environment</em>',
+    sections: [
+      {
+        num: '01',
+        heading: 'Overview',
+        content: `<p>The Anchored World is a stylized 3D environment animation built in Autodesk Maya and rendered with Arnold. The project explores comfort, enclosure, and visual storytelling through a cozy interior space — designed to evoke a sense of calm and warmth.</p>`
+      },
+      {
+        num: '02',
+        heading: 'Concept',
+        content: `<p>The concept is rooted in the theme of <em>comfort</em> — what makes a space feel safe and inhabited. The animation begins with a wide exterior shot and slowly moves inward, drawing the viewer into the interior before settling on small, personal details. The enclosed world becomes a quiet refuge.</p>`
+      },
+      {
+        num: '03',
+        heading: 'My Role',
+        content: `<p>I was the <strong>sole artist and developer</strong> on this project. I handled all 3D modeling, lighting, rendering, camera animation, and the accompanying web documentation. Some detailed decorative objects were sculpted in Nomad Sculpt on iPad and imported into Maya.</p>`
+      },
+      {
+        num: '04',
+        heading: 'Final Animation Preview',
+        content: `<video width="100%" controls style="border-radius:12px;margin-top:0.5rem;">
+  <source src="anchored-world-final.mp4" type="video/mp4">
+</video>`
+      },
+      {
+        num: '05',
+        heading: 'Render Stills',
+        content: `<div style="position:relative;margin-top:0.5rem;">
+  <div style="position:relative;border-radius:12px;overflow:hidden;background:#f5ede4;max-height:340px;">
+    <img id="stillImg" src="storyboard1.png" style="width:100%;max-height:340px;object-fit:cover;display:block;border-radius:12px;" />
+    <button onclick="moveStill(-1)" style="position:absolute;left:0.7rem;top:50%;transform:translateY(-50%);background:rgba(253,247,242,0.9);border:1px solid rgba(212,83,110,0.3);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.2rem;color:#d4536e;line-height:1;z-index:10;">‹</button>
+    <button onclick="moveStill(1)" style="position:absolute;right:0.7rem;top:50%;transform:translateY(-50%);background:rgba(253,247,242,0.9);border:1px solid rgba(212,83,110,0.3);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.2rem;color:#d4536e;line-height:1;z-index:10;">›</button>
+  </div>
+  <div style="text-align:center;margin-top:0.6rem;font-size:0.75rem;color:#7a5c44;letter-spacing:0.08em;" id="stillCounter">1 / 6</div>
+</div>`
+      },
+      {
+        num: '06',
+        heading: 'Process',
+        content: `<p>The environment was modeled using low-poly techniques in Autodesk Maya. Arnold Renderer was used for all lighting and rendering. Warm area lights near windows simulate natural sunlight, while soft fill lights maintain the pastel, cozy palette throughout. Camera movement was keyframed to be intentionally slow and smooth.</p>`
+      },
+      {
+        num: '07',
+        heading: 'What I Learned',
+        content: `<p>This project deepened my understanding of how lighting and camera pacing shape emotional atmosphere in 3D work. I learned that restraint — in both movement and visual noise — is what creates calm. It also pushed me to think about storytelling not through narrative, but through environment and feeling.</p>`
+      }
+    ]
+  }
+};
+
+function openCaseStudy(key) {
+  const data = caseStudies[key];
+  if (!data) return;
+  document.getElementById('csTag').textContent = data.tag;
+  document.getElementById('csTitle').innerHTML = data.title;
+  document.getElementById('csBody').innerHTML = data.sections.map(s => `
+    <div class="cs-section">
+      <p class="cs-section-num">${s.num}</p>
+      <h3 class="cs-section-heading">${s.heading}</h3>
+      ${s.content}
+    </div>
+  `).join('');
+  const overlay = document.getElementById('csOverlay');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCaseStudy() {
+  document.getElementById('csOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('csOverlay')) closeCaseStudy();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeCaseStudy();
+});
+
+// Render Stills slider
+var sIdx = 0;
+var sSrcs = ['storyboard1.png','storyboard2.png','storyboard3.png','storyboard4.png','storyboard5.png','storyboard6.png'];
+function moveStill(dir) {
+  sIdx = (sIdx + dir + sSrcs.length) % sSrcs.length;
+  var img = document.getElementById('stillImg');
+  var counter = document.getElementById('stillCounter');
+  if (img) img.src = sSrcs[sIdx];
+  if (counter) counter.textContent = (sIdx + 1) + ' / ' + sSrcs.length;
+}
+</script>
+
+</body>
+</html>
